@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatush Raj Thotamsetty · AI & ML</title>
+<meta name="description" content="Chatush Raj Thotamsetty — M.Sc. AI & Machine Learning student at TU Darmstadt. Deep learning for medical imaging, computer vision and full-stack applications.">
+<meta property="og:title" content="Chatush Raj Thotamsetty">
+<meta property="og:description" content="Medical-imaging deep learning, computer vision and full-stack applications. M.Sc. AI & ML at TU Darmstadt.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --film:#EEF2F5; --paper:#F8FAFB; --ink:#132230; --muted:#5A6B7A; --line:#D3DCE3;
+    --blue:#1D4F7A; --blue-soft:#DCE7F0;
+    --measure:68ch;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --film:#0F1A24; --paper:#142231; --ink:#E6EDF3; --muted:#9AAAB8; --line:#26394B; --blue:#7FB2DD; --blue-soft:#1B3247; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--film);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+  .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem .75rem}
+
+  header.site{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-size:.95rem}
+  header.site .name{font-weight:600;color:var(--ink);text-decoration:none}
+  header.site nav a{color:var(--muted);text-decoration:none;margin-left:1.4rem}
+  header.site nav a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3.5rem;align-items:center;padding:3.5rem 0 4.5rem;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.025em;font-weight:600;margin:0 0 1.4rem}
+  .hero p.lede{font-size:1.25rem;line-height:1.5;max-width:34ch;margin:0 0 1.6rem;color:var(--ink)}
+  .hero .where{color:var(--muted);margin:0 0 2rem;max-width:var(--measure)}
+  .links{display:flex;flex-wrap:wrap;gap:.75rem}
+  .btn{display:inline-block;padding:.6rem 1rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;border-radius:3px}
+  .btn.primary{background:var(--ink);color:var(--film)}
+  .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* Confusion matrix figure */
+  figure.cm{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.4rem 1.4rem 1.1rem}
+  .cm-grid{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto repeat(5,1fr);gap:3px;font-size:.8rem}
+  .cm-grid .lab{color:var(--muted);display:flex;align-items:center;justify-content:center;padding:.2rem}
+  .cm-grid .rl{justify-content:flex-end;padding-right:.5rem;white-space:nowrap}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:2px;font-weight:500;font-size:.85rem}
+  .axis{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.78rem;margin:.6rem 0 0}
+  figure.cm figcaption{margin-top:1rem;font-size:.88rem;color:var(--muted);line-height:1.5}
+  figure.cm figcaption strong{color:var(--ink);font-weight:600}
+  @media (prefers-reduced-motion: no-preference){
+    .cell{opacity:0;animation:develop .5s ease-out forwards}
+    @keyframes develop{to{opacity:1}}
+  }
+
+  section{padding:4.5rem 0;border-bottom:1px solid var(--line)}
+  section > h2{font-size:1.75rem;letter-spacing:-.015em;font-weight:600;margin:0 0 2.2rem}
+
+  /* Work */
+  .flagship{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem;padding-bottom:2.6rem;margin-bottom:2.6rem;border-bottom:1px solid var(--line)}
+  .flagship h3{font-size:1.6rem;line-height:1.2;margin:0 0 .8rem;letter-spacing:-.01em}
+  .flagship p{max-width:var(--measure);margin:0 0 1rem}
+  .facts{margin:0;padding:0;list-style:none;border-left:3px solid var(--blue);padding-left:1.2rem}
+  .facts li{margin:0 0 .9rem}
+  .facts b{font-variant-numeric:tabular-nums;display:block;font-size:1.5rem;font-weight:600;line-height:1.2}
+  .facts span{color:var(--muted);font-size:.92rem}
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem}
+  .project h3{font-size:1.2rem;margin:0 0 .45rem}
+  .project p{margin:0 0 .6rem;max-width:60ch}
+  .stack{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}
+  .plinks a{font-size:.95rem;margin-right:1rem}
+
+  /* Publications */
+  .pubs{list-style:none;margin:0;padding:0;max-width:var(--measure)}
+  .pubs li{margin:0 0 1.6rem}
+  .pubs .t{font-weight:600;display:block;margin-bottom:.2rem}
+  .pubs .m{color:var(--muted);font-size:.95rem}
+
+  /* Background timeline */
+  .timeline{list-style:none;margin:0;padding:0;max-width:52rem}
+  .timeline li{display:grid;grid-template-columns:9.5rem 1fr;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+  .timeline li:first-child{border-top:0}
+  .timeline time{color:var(--muted);font-size:.95rem;padding-top:.1rem}
+  .timeline h3{font-size:1.05rem;margin:0 0 .15rem}
+  .timeline p{margin:0;color:var(--muted);font-size:.97rem}
+
+  .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+  .skills h3{font-size:1rem;margin:0 0 .5rem}
+  .skills p{margin:0;color:var(--muted);font-size:.97rem}
+  .certs{margin:2.6rem 0 0;max-width:var(--measure);color:var(--muted);font-size:.97rem}
+  .certs strong{color:var(--ink);font-weight:600}
+
+  #contact p{max-width:var(--measure);font-size:1.15rem;margin:0 0 1.6rem}
+  footer{padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
+
+  @media (max-width:860px){
+    .hero,.flagship,.projects{grid-template-columns:1fr}
+    .hero{gap:2.5rem;padding-top:2rem}
+    .skills{grid-template-columns:1fr 1fr}
+    header.site nav{display:none}
+  }
+  @media (max-width:520px){
+    .timeline li{grid-template-columns:1fr;gap:.2rem}
+    .skills{grid-template-columns:1fr}
+    .cm-grid{font-size:.7rem}.cell{font-size:.72rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="wrap">
+  <header class="site">
+    <a class="name" href="#">Chatush Raj Thotamsetty</a>
+    <nav aria-label="Sections"><a href="#work">Projects</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Deep learning for medical images, built into software people can use.</h1>
+      <p class="lede">I'm Chatush Raj, an M.Sc. student in Artificial Intelligence and Machine Learning at TU Darmstadt.</p>
+      <p class="where">I design models for radiographs and retinal scans, and I build the APIs, dashboards and apps around them. Based in Frankfurt am Main, open to HiWi and Werkstudent roles in AI/ML and software engineering.</p>
+      <div class="links">
+        <a class="btn primary" href="#work">See projects</a>
+        <a class="btn" href="https://github.com/ChatushRaj">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/chatush-raj-166683294">LinkedIn</a>
+        <a class="btn" href="mailto:chatushraj@gmail.com">Email</a>
+      </div>
+    </div>
+
+    <figure class="cm" aria-labelledby="cm-cap">
+      <div class="cm-grid" id="cm" role="img" aria-label="Confusion matrix of predicted versus true Kellgren–Lawrence grade on 2,000 test X-rays; 1,587 correct."></div>
+      <div class="axis" aria-hidden="true"><span>Rows: true grade</span><span>Columns: predicted grade, 0–4</span></div>
+      <figcaption id="cm-cap"><strong>Knee osteoarthritis, graded by my model.</strong> Predicted vs. true Kellgren–Lawrence grade on 2,000 test X-rays. Severe cases are almost never missed; most errors sit between the early grades, where radiologists disagree too.</figcaption>
+    </figure>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Projects</h2>
+
+    <article class="flagship">
+      <div>
+        <h3>Knee osteoarthritis severity grading</h3>
+        <p>An EfficientNetV2-S backbone with a multi-scale attention module I designed (MSCCM) grades knee X-rays on the five-level Kellgren–Lawrence scale. Around the model sits a clinical-style system: a Flask API with role-based access for admins, doctors and patients, a Next.js dashboard, a React Native app, PDF reports and a Gemini assistant that explains results.</p>
+        <p class="stack">PyTorch · Flask · Next.js · React Native · SQLAlchemy</p>
+        <p class="plinks"><a href="https://github.com/ChatushRaj/OA_Detection">Code and results</a></p>
+      </div>
+      <ul class="facts">
+        <li><b>80.15%</b><span>five-class test accuracy (79.35% in the published version)</span></li>
+        <li><b>99.8%</b><span>of severe cases graded correctly</span></li>
+        <li><b>IconDeepCom 2026</b><span>presented at the conference</span></li>
+      </ul>
+    </article>
+
+    <div class="projects">
+      <article class="project">
+        <h3>CampusOS</h3>
+        <p>A campus platform for students, faculty and admins: feed, notices, events with RSVPs, placements, marketplace and study groups. 35-table MySQL schema, Argon2 and JWT auth, 96 automated tests and CI.</p>
+        <p class="stack">React · TypeScript · Express · Drizzle ORM · MySQL</p>
+        <p class="plinks"><a href="https://github.com/ChatushRaj/CampusOS">Code and demo</a></p>
+      </article>
+      <article class="project">
+        <h3>PCB defect detection</h3>
+        <p>YOLOv5s detector for six manufacturing defects on printed circuit boards, with a reproducible data pipeline and a per-class analysis of why tiny defects are hard at low resolution.</p>
+        <p class="stack">PyTorch · YOLOv5 · OpenCV</p>
+        <p class="plinks"><a href="https://github.com/ChatushRaj/PCB-Defect-Detection">Code and results</a></p>
+      </article>
+      <article class="project">
+        <h3>PetMate</h3>
+        <p>Adoption and rescue management for rescue organisations, pet centres and admins, each with their own dashboard and server-side permissions.</p>
+        <p class="stack">React · Node.js · Express · MySQL</p>
+        <p class="plinks"><a href="https://github.com/ChatushRaj/Pet-Mate">Code and demo</a></p>
+      </article>
+      <article class="project">
+        <h3>Stock management system</h3>
+        <p>Desktop inventory, billing and supplier app for a retail store, with transactional checkout and returns and a hand-built Swing interface.</p>
+        <p class="stack">Java · Swing · JDBC · MySQL</p>
+        <p class="plinks"><a href="https://github.com/ChatushRaj/Stock-Management-System">Code and demo</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="publications" aria-labelledby="pub-h">
+    <h2 id="pub-h">Publications</h2>
+    <ul class="pubs">
+      <li>
+        <span class="t">Automated Osteoarthritis Detection and Severity Grading from Knee X-rays Using Deep Learning</span>
+        <span class="m">A. S. D. S. Rao, T. C. Raj, T. Illakiya. IconDeepCom 2026, SRM Institute of Science and Technology with Southern Taiwan University of Science and Technology.</span>
+      </li>
+      <li>
+        <span class="t">Prediction and Classification of Diabetic Retinopathy by Optical Coherence Tomography Images</span>
+        <span class="m">U. Sakthi, T. C. Raj, A. S. D. S. Rao. IEEE ICDICI 2025, pp. 840–845. <a href="https://doi.org/10.1109/ICDICI66477.2025.11135394">doi:10.1109/ICDICI66477.2025.11135394</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="background" aria-labelledby="bg-h">
+    <h2 id="bg-h">Background</h2>
+    <ol class="timeline" reversed>
+      <li><time>Since Oct 2026</time><div><h3>M.Sc. Artificial Intelligence and Machine Learning, TU Darmstadt</h3><p>Deutschlandstipendium scholarship holder, 2026–27.</p></div></li>
+      <li><time>Since May 2026</time><div><h3>Application mentor</h3><p>Helping students in India apply to universities in Germany.</p></div></li>
+      <li><time>Aug 2025 – Feb 2026</time><div><h3>Data Analyst Intern, SkillCortex AI</h3><p>Remote, alongside my final year.</p></div></li>
+      <li><time>2022 – 2026</time><div><h3>B.Tech Computer Science (AI & ML), SRM Institute of Science and Technology</h3><p>CGPA 9.31 / 10, First Class with Distinction.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="sk-h">
+    <h2 id="sk-h">Skills</h2>
+    <div class="skills">
+      <div><h3>Machine learning</h3><p>Python, PyTorch, scikit-learn, OpenCV, YOLOv5, CNN architectures and attention modules, Jupyter, Kaggle and Colab GPUs</p></div>
+      <div><h3>Backend</h3><p>Flask, Node.js and Express, REST APIs, JWT auth, MySQL, SQLAlchemy, Drizzle ORM, Java and JDBC</p></div>
+      <div><h3>Frontend and mobile</h3><p>TypeScript, React, Next.js, Tailwind CSS, React Native with Expo</p></div>
+      <div><h3>Languages</h3><p>English (IELTS 7.0, C1), Telugu, Hindi, some Tamil; learning German</p></div>
+    </div>
+    <p class="certs"><strong>Certifications:</strong> Oracle Cloud Infrastructure 2024 Generative AI Certified Professional; IIRS (ISRO) AI/ML for Geodata Analysis; NPTEL Data Mining (Elite).</p>
+  </section>
+
+  <section id="contact" aria-labelledby="ct-h">
+    <h2 id="ct-h">Contact</h2>
+    <p>The quickest way to reach me is email. I'm happy to talk about research assistant positions, student jobs and projects in medical imaging or computer vision.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:chatushraj@gmail.com">chatushraj@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/chatush-raj-166683294">LinkedIn</a>
+      <a class="btn" href="https://github.com/ChatushRaj">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Chatush Raj Thotamsetty. All rights reserved.</footer>
+</div>
+
+<script>
+  // Confusion matrix from the published model's test set (rows: true grade, columns: predicted grade).
+  (function () {
+    const labels = ['Healthy', 'Doubtful', 'Minimal', 'Moderate', 'Severe'];
+    const m = [
+      [227, 116, 53, 4, 0],
+      [49, 332, 19, 0, 0],
+      [61, 34, 270, 35, 0],
+      [3, 1, 31, 359, 6],
+      [0, 0, 0, 1, 399]
+    ];
+    const grid = document.getElementById('cm');
+    const css = getComputedStyle(document.documentElement);
+    const blue = css.getPropertyValue('--blue').trim();
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const add = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; grid.appendChild(d); return d; };
+    add('lab', '');
+    labels.forEach((l, i) => add('lab', i));
+    m.forEach((row, r) => {
+      add('lab rl', labels[r]);
+      row.forEach((v, c) => {
+        const cell = add('cell', v);
+        const a = Math.max(0.05, v / 400);
+        cell.style.background = `color-mix(in srgb, ${blue} ${Math.round(a * 100)}%, transparent)`;
+        cell.style.color = a > 0.45 ? (dark ? '#0F1A24' : '#fff') : 'inherit';
+        cell.style.animationDelay = `${(r + c) * 45}ms`;
+        cell.title = `True ${labels[r]}, predicted ${labels[c]}: ${v}`;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
