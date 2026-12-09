@@ -42,8 +42,12 @@ export default function FrameStage({ manifest, compact, light, reducedMotion }: 
       return f
     }
 
+    /** One continuous video for the whole page, when it exists. */
+    const story = available('story')
+
     /** Clip for a scene, falling back to the nearest section above that has one. */
     const clipFor = (s: SceneId): string | null => {
+      if (story) return 'story'
       for (let k = sceneOrder.indexOf(s); k >= 0; k--) {
         const c = sceneClip[sceneOrder[k]]
         if (available(c)) return c
@@ -74,7 +78,8 @@ export default function FrameStage({ manifest, compact, light, reducedMotion }: 
       pump()
     }
 
-    const heroTotal = available('hero') ? Math.ceil(clips.hero.count / PASSES[0]) : 0
+    const opening = story ? 'story' : available('hero') ? 'hero' : null
+    const heroTotal = opening ? Math.ceil(clips[opening].count / PASSES[0]) : 0
     let heroCoarse = 0
 
     const pump = () => {
@@ -86,7 +91,7 @@ export default function FrameStage({ manifest, compact, light, reducedMotion }: 
         img.onload = () => {
           inFlight--
           frames(clip)[i] = img
-          if (clip === 'hero' && i % PASSES[0] === 0 && heroTotal) setProgressValue((++heroCoarse / heroTotal) * 100)
+          if (clip === opening && i % PASSES[0] === 0 && heroTotal) setProgressValue((++heroCoarse / heroTotal) * 100)
           schedule()
           pump()
         }
@@ -162,7 +167,9 @@ export default function FrameStage({ manifest, compact, light, reducedMotion }: 
         }
       }
       const n = clips[clip].count
-      const target = reducedMotion ? Math.floor(n / 2) : Math.round(progressIn(s) * (n - 1))
+      // The continuous video follows the whole page; per-section clips follow their own section.
+      const p = clip === 'story' ? Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))) : progressIn(s)
+      const target = reducedMotion ? (clip === 'story' ? Math.round(p * (n - 1)) : Math.floor(n / 2)) : Math.round(p * (n - 1))
       const idx = nearest(clip, target)
       if (idx < 0) return // nothing of this clip has arrived yet; keep showing the last one
 
@@ -186,7 +193,7 @@ export default function FrameStage({ manifest, compact, light, reducedMotion }: 
     }
 
     size()
-    if (available('hero')) enqueue('hero', false)
+    if (opening) enqueue(opening, false)
     if (!heroTotal) setProgressValue(100)
 
     const onResize = () => {

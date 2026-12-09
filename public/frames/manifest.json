@@ -1,41 +1,8 @@
 {
-  "version": 1796822526,
+  "version": 1796823658,
   "clips": {
-    "about": {
-      "count": 95,
-      "desktop": {
-        "w": 1280,
-        "h": 720
-      },
-      "mobile": {
-        "w": 540,
-        "h": 962
-      }
-    },
-    "contact": {
-      "count": 95,
-      "desktop": {
-        "w": 1280,
-        "h": 720
-      },
-      "mobile": {
-        "w": 540,
-        "h": 962
-      }
-    },
-    "hero": {
-      "count": 95,
-      "desktop": {
-        "w": 1280,
-        "h": 720
-      },
-      "mobile": {
-        "w": 540,
-        "h": 962
-      }
-    },
-    "research": {
-      "count": 95,
+    "story": {
+      "count": 299,
       "desktop": {
         "w": 1280,
         "h": 720

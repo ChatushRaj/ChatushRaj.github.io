@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 — v2.2.0
+
+- One continuous background video (`story`) for the whole page instead of separate clips per section: the four clips joined in order and scrubbed by overall scroll position, like a single cinematic shot. Joins are short dissolves until the Veo first-and-last-frame transitions are made.
+- Added `scripts/make-story.sh` (joins clips and transitions, then makes frames).
+
 ## 2026-12-09 — v2.1.0
 
 - Added the first four background clips (hero, about, research, contact), made with Veo 3.1 in Google Flow from Chatush's photos.

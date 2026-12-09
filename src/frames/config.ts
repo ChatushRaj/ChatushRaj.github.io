@@ -1,7 +1,11 @@
 import type { SceneId } from '../data/profile'
 
 /**
- * Which video clip plays behind which section. Clips are made with
+ * If the manifest has a clip named `story` (one continuous video made with
+ * scripts/make-story.sh), it plays behind the whole page and follows the overall
+ * scroll position; the per-section mapping below is then unused.
+ *
+ * Otherwise: which video clip plays behind which section. Clips are made with
  * `scripts/make-frames.sh` from the Veo videos and listed in
  * public/frames/manifest.json. A section whose clip is missing falls back
  * to the nearest clip above it, so the site works with any subset.

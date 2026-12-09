@@ -42,7 +42,11 @@ UI components only read from `profile.ts`, so content edits never touch layout c
 
 The character behind the page is a set of short AI-generated clips (made with Google Veo from Chatush's photo), shown as still frames that advance as you scroll — the same technique as a scroll-scrubbed video, but smooth in both directions.
 
-**Add or replace clips**
+**One continuous video (current setup)**
+
+Put `hero.mp4`, `about.mp4`, `research.mp4`, `contact.mp4` and the transitions `t1.mp4`, `t2.mp4`, `t3.mp4` in a folder and run `scripts/make-story.sh <folder>`. Each transition is a Veo clip made from the last frame of the clip before it and the first frame of the clip after it, so the joins have no cut. Missing transitions are replaced by short dissolves.
+
+**Or: one clip per section**
 
 1. Put the clips in one folder, named after the section: `hero.mp4`, `about.mp4`, `education.mp4`, `skills.mp4`, `projects.mp4`, `research.mp4`, `contact.mp4` (any subset works).
 2. Run `scripts/make-frames.sh <folder>` (needs ffmpeg). It writes `public/frames/<clip>/d` (desktop, 16:9, 1280 px) and `/m` (phones, 9:16 centre crop, 540 px) as WebP, plus `public/frames/manifest.json`.

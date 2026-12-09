@@ -20,7 +20,7 @@ _Last updated: 9 Dec 2026_
 | CV PDF | `public/cv/Chatush_Raj_Thotamsetty_CV.pdf`, then `person.cv.available = true` | Download CV button hidden |
 | VisionAid AI | Repo link or code, screenshots | Project hidden (`pending: true`) |
 | Certificates 12 and 13 | Titles, issuers, dates; credential links/images for all 13 | 11 verified certificates shown |
-| More background clips | education, skills, projects (10 Flow credits each; 50 free per day) | Those sections reuse nearby clips |
+| Seamless transitions | 3 Veo first+last-frame clips (t1 hero→desk, t2 desk→research, t3 research→wave), 10 credits each; the join frames are already uploaded in the Flow project | Clips are joined with 0.6 s dissolves |
 | Contact form | Resend account → env vars on Vercel | Form says “not configured yet” |
 | Vercel project | Import the repo on vercel.com | Not deployed yet |
 | Volunteer role in Experience | Confirm it should stay | Shown |
