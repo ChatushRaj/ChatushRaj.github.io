@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useProgressValue } from '../three/progress'
+import { useProgressValue } from '../lib/progress'
 
 /**
  * Intro screen. It never blocks the page for long: it leaves once fonts are ready
- * and the 3D model has loaded, or after 2.5 s, whichever comes first.
+ * and the first hero frames have loaded, or after 2.5 s, whichever comes first.
  */
-export default function Loader({ waitFor3D }: { waitFor3D: boolean }) {
+export default function Loader({ waitForFrames }: { waitForFrames: boolean }) {
   const progress = useProgressValue()
   const [fonts, setFonts] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
@@ -17,7 +17,7 @@ export default function Loader({ waitFor3D }: { waitFor3D: boolean }) {
     return () => clearTimeout(t)
   }, [])
 
-  const ready = timedOut || (fonts && (!waitFor3D || progress >= 100))
+  const ready = timedOut || (fonts && (!waitForFrames || progress >= 100))
   useEffect(() => {
     if (!ready) return
     const t = setTimeout(() => setGone(true), 700)
@@ -25,7 +25,7 @@ export default function Loader({ waitFor3D }: { waitFor3D: boolean }) {
   }, [ready])
 
   if (gone) return null
-  const shown = waitFor3D ? Math.round(progress) : fonts ? 100 : 40
+  const shown = waitForFrames ? Math.round(progress) : fonts ? 100 : 40
 
   return (
     <div

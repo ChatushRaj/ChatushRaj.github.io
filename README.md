@@ -1,8 +1,8 @@
 # Chatush Raj — Portfolio
 
-Personal portfolio of Chatush Raj Thotamsetty: an interactive, scroll-driven site with a 3D character that changes activity section by section.
+Personal portfolio of Chatush Raj Thotamsetty: a scroll-driven site with a cinematic video of Chatush behind the content that changes scene section by section.
 
-**Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4 · GSAP + ScrollTrigger · Three.js via React Three Fiber + Drei · Lucide icons · Vercel (hosting + serverless contact form).
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS 4 · GSAP + ScrollTrigger · canvas frame-sequence player · Lucide icons · Vercel (hosting + serverless contact form).
 
 ## Run locally
 
@@ -15,8 +15,6 @@ npm run build      # type-check + production build into dist/
 npm run preview    # serve the production build
 ```
 
-Add `?3d=on` or `?3d=off` to the URL to force the 3D stage on or off while testing.
-
 ## Where things live
 
 | What | File |
@@ -25,11 +23,11 @@ Add `?3d=on` or `?3d=off` to the URL to force the 3D stage on or off while testi
 | Page sections | `src/sections/*.tsx` |
 | Project detail pages (`/projects/<slug>`) | `src/pages/ProjectPage.tsx` |
 | Colours, fonts, spacing | `src/styles/index.css` (`@theme` block) |
-| 3D character: model file, clip names, per-section poses, camera | `src/three/characterConfig.ts` |
-| 3D props (desk, monitors, books, cards…) | `src/three/Props.tsx` |
-| When to use 3D vs. the light version | `src/lib/useDeviceProfile.ts` |
+| Background video: which clip plays behind which section, brightness, framing | `src/frames/config.ts` |
+| Scroll-driven frame player | `src/frames/FrameStage.tsx` |
+| Video → frames converter | `scripts/make-frames.sh` |
 | Contact form backend | `api/contact.ts` |
-| Demo videos, model, CV | `public/videos`, `public/models`, `public/cv` |
+| Demo videos, background frames, CV | `public/videos`, `public/frames`, `public/cv` |
 
 UI components only read from `profile.ts`, so content edits never touch layout code. Items with `pending: true` are kept in the file but hidden on the site.
 
@@ -40,16 +38,17 @@ UI components only read from `profile.ts`, so content edits never touch layout c
 - **Add the CV:** put the PDF at `public/cv/Chatush_Raj_Thotamsetty_CV.pdf` and set `person.cv.available` to `true`.
 - **Change the accent colour:** edit `--color-amber` in `src/styles/index.css`.
 
-## The 3D character
+## The background video
 
-The site currently uses a **placeholder** model (“RobotExpressive” by Tomás Laulhé / Quaternius, CC0). To swap in the real digital twin:
+The character behind the page is a set of short AI-generated clips (made with Google Veo from Chatush's photo), shown as still frames that advance as you scroll — the same technique as a scroll-scrubbed video, but smooth in both directions.
 
-1. Create the avatar (e.g. Avaturn) and export a rigged GLB.
-2. Download the needed animations from Mixamo (idle, sitting/typing, reading, thinking, presenting, walking, celebrating, waving) for that rig.
-3. Merge model + clips into one GLB, compress (Draco/Meshopt, KTX2 textures), target < 8 MB, and save as `public/models/character.glb`.
-4. In `src/three/characterConfig.ts`, set `url`, and map each action in `clips` to the clip names in the new file. Head-follow, blinking (ARKit `eyeBlink*` blendshapes) and breathing switch on automatically when the model has the matching bones/blendshapes.
+**Add or replace clips**
 
-Phones and tablets get the 3D character too, as a backdrop behind the content. Weak devices, data-saver mode and **reduced-motion** users never download the 3D bundle; they get a static version with the same content.
+1. Put the clips in one folder, named after the section: `hero.mp4`, `about.mp4`, `education.mp4`, `skills.mp4`, `projects.mp4`, `research.mp4`, `contact.mp4` (any subset works).
+2. Run `scripts/make-frames.sh <folder>` (needs ffmpeg). It writes `public/frames/<clip>/d` (desktop, 16:9, 1280 px) and `/m` (phones, 9:16 centre crop, 540 px) as WebP, plus `public/frames/manifest.json`.
+3. Commit `public/frames`. Tweak `FPS=10 scripts/make-frames.sh …` for lighter clips.
+
+Sections without their own clip use the nearest clip above them (mapping in `src/frames/config.ts`). Frames load coarse-first, so scrubbing works before a clip has fully arrived; the next section's clip is fetched in the background. Data-saver and low-memory devices load half the frames; reduced-motion visitors see one still per section. Without `manifest.json` the site simply shows no video.
 
 ## Contact form
 

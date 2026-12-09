@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09 — v2.0.0
+
+- Replaced the real-time 3D robot (three.js) with a scroll-driven video frame player, like a scrubbed cinematic clip: one clip per section, cross-fades, separate desktop and phone frame sets, coarse-first loading, a still per section for reduced motion.
+- Added `scripts/make-frames.sh` to turn video clips into WebP frames and a manifest.
+- Removed three.js, React Three Fiber and Drei (≈270 kB gzip less).
+
 ## 2026-12-09 — v1.1.0
 
 - 3D character now also runs on phones and tablets: it stands above the name in the hero, then stays as a dimmed backdrop behind the content. Lighter settings there (no shadow maps, lower resolution). Reduced-motion, data-saver and weak devices still get the light version.

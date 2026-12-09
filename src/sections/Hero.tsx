@@ -3,12 +3,13 @@ import { ArrowDownRight, Download, Mail, MapPin } from 'lucide-react'
 import { person, stats } from '../data/profile'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { setScene } from '../lib/sceneStore'
-import { force3D } from '../lib/useDeviceProfile'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
 import HeatField from '../components/HeatField'
 import ConfusionMatrix from '../components/ConfusionMatrix'
 
-export default function Hero({ lite, why, characterOnTop }: { lite: boolean; why: string; characterOnTop: boolean }) {
+export default function Hero({ hasVideo, compact }: { hasVideo: boolean; compact: boolean }) {
+  const lite = !hasVideo
+  const characterOnTop = hasVideo && compact
   const ref = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -27,13 +28,15 @@ export default function Hero({ lite, why, characterOnTop }: { lite: boolean; why
 
   return (
     <section ref={ref} id="hero" aria-label="Introduction" className={`relative flex min-h-[100svh] flex-col overflow-hidden pb-12 ${characterOnTop ? 'justify-start pt-16' : 'justify-center pt-24'}`}>
-      {/* Ambient heat glow */}
-      <div className="pointer-events-none absolute -right-[15%] top-[10%] h-[70vh] w-[70vw] opacity-[0.22] lg:opacity-[0.16]">
-        <HeatField />
-      </div>
+      {/* Ambient heat glow, only when there is no video behind the page */}
+      {lite && (
+        <div className="pointer-events-none absolute -right-[15%] top-[10%] h-[70vh] w-[70vw] opacity-[0.22] lg:opacity-[0.16]">
+          <HeatField />
+        </div>
+      )}
 
-      {/* Phones: the 3D character stands in this space, drawn by the fixed stage behind */}
-      {characterOnTop && <div aria-hidden="true" className="h-[44svh] shrink-0" />}
+      {/* Phones: the video shows your face in this space, above the name */}
+      {characterOnTop && <div aria-hidden="true" className="h-[38svh] shrink-0" />}
 
       <div className="container-x relative">
         <div className="lg:pr-[42%]">
@@ -85,21 +88,12 @@ export default function Hero({ lite, why, characterOnTop }: { lite: boolean; why
           </div>
         </div>
 
-        {/* Light devices: a real result in place of the 3D character */}
+        {/* No video yet: show a real result instead */}
         {lite && (
           <div data-hero className="glass mt-14 max-w-[17rem] rounded-2xl p-5 lg:absolute lg:right-12 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2">
             <p className="label mb-4">Knee OA grading · test set</p>
             <ConfusionMatrix compact />
             <p className="mt-4 text-sm text-muted">Predicted vs. true grade on 2,000 X-rays.</p>
-            {!why.startsWith('3D error') && why !== 'no WebGL' && (
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
-                <p className="text-xs text-faint">3D is off on this device ({why}).</p>
-                <button type="button" onClick={force3D} className="btn btn-ghost h-8 shrink-0 px-3 text-xs">
-                  Try 3D
-                </button>
-              </div>
-            )}
-            {(why.startsWith('3D error') || why === 'no WebGL') && <p className="mt-4 border-t border-line pt-4 text-xs text-faint">3D is unavailable here ({why}).</p>}
           </div>
         )}
       </div>
