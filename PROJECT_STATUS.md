@@ -8,7 +8,7 @@ _Last updated: 9 Dec 2026_
 - All sections: Hero, About, Education, Skills, Projects (+ detail pages), Experience, Research & publications, Certifications, Achievements, Contact.
 - Centralised content in `src/data/profile.ts` — only verified facts.
 - 3D stage with a **placeholder** character: one model, cross-faded clips per section, scene props (desk/laptop/coffee, books/grad cap, monitors, orbiting project cards, research board with the real confusion matrix, walking path, badges), camera moves, pointer-follow on hero and contact.
-- Light mode for phones, tablets, touch, weak devices, data saver and reduced motion — the 3D bundle (~270 kB gzip) is never downloaded there.
+- 3D on phones and tablets too (character above the name, then a dimmed backdrop). Light mode only for reduced motion, data saver, no WebGL and weak devices — the 3D bundle (~270 kB gzip) is never downloaded there.
 - Loader, custom cursor (fine pointers only), scroll reveals, tilt cards, SEO meta, JSON-LD, sitemap, robots, security headers.
 - Contact form with client + server validation, honeypot, rate limit, Resend delivery (Vercel function).
 - Self-hosted fonts (no Google Fonts requests — GDPR-friendly).

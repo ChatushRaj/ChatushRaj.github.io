@@ -30,11 +30,11 @@ export default function Home({ device }: { device: DeviceProfile }) {
     <>
       {!lite && (
         <Suspense fallback={null}>
-          <Stage reducedMotion={device.reducedMotion} />
+          <Stage reducedMotion={device.reducedMotion} compact={device.compact} />
         </Suspense>
       )}
       <main id="main" className="relative z-10">
-        <Hero lite={lite} />
+        <Hero lite={lite} characterOnTop={!lite && device.compact} />
         <About />
         <Education />
         <Skills />

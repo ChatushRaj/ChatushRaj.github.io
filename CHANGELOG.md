@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — v1.1.0
+
+- 3D character now also runs on phones and tablets: it stands above the name in the hero, then stays as a dimmed backdrop behind the content. Lighter settings there (no shadow maps, lower resolution). Reduced-motion, data-saver and weak devices still get the light version.
+
 ## 2026-12-09 — v1.0.1
 
 - Knee OA accuracy updated to 80.40% (3-way TTA), matching the weights now released in the OA_Detection repo.

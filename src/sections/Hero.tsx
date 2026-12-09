@@ -7,7 +7,7 @@ import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
 import HeatField from '../components/HeatField'
 import ConfusionMatrix from '../components/ConfusionMatrix'
 
-export default function Hero({ lite }: { lite: boolean }) {
+export default function Hero({ lite, characterOnTop }: { lite: boolean; characterOnTop: boolean }) {
   const ref = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -25,11 +25,14 @@ export default function Hero({ lite }: { lite: boolean }) {
   }, [])
 
   return (
-    <section ref={ref} id="hero" aria-label="Introduction" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-24 pb-12">
+    <section ref={ref} id="hero" aria-label="Introduction" className={`relative flex min-h-[100svh] flex-col overflow-hidden pb-12 ${characterOnTop ? 'justify-start pt-16' : 'justify-center pt-24'}`}>
       {/* Ambient heat glow */}
       <div className="pointer-events-none absolute -right-[15%] top-[10%] h-[70vh] w-[70vw] opacity-[0.22] lg:opacity-[0.16]">
         <HeatField />
       </div>
+
+      {/* Phones: the 3D character stands in this space, drawn by the fixed stage behind */}
+      {characterOnTop && <div aria-hidden="true" className="h-[44svh] shrink-0" />}
 
       <div className="container-x relative">
         <div className="lg:pr-[42%]">

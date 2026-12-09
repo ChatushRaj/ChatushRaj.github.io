@@ -49,7 +49,7 @@ The site currently uses a **placeholder** model (“RobotExpressive” by Tomás
 3. Merge model + clips into one GLB, compress (Draco/Meshopt, KTX2 textures), target < 8 MB, and save as `public/models/character.glb`.
 4. In `src/three/characterConfig.ts`, set `url`, and map each action in `clips` to the clip names in the new file. Head-follow, blinking (ARKit `eyeBlink*` blendshapes) and breathing switch on automatically when the model has the matching bones/blendshapes.
 
-Phones, tablets, touch screens, weak devices, data-saver mode and **reduced-motion** users never download the 3D bundle; they get a static version with the same content.
+Phones and tablets get the 3D character too, as a backdrop behind the content. Weak devices, data-saver mode and **reduced-motion** users never download the 3D bundle; they get a static version with the same content.
 
 ## Contact form
 

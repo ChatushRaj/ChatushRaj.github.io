@@ -6,6 +6,8 @@ export interface DeviceProfile {
   mode: RenderMode
   reducedMotion: boolean
   finePointer: boolean
+  /** Narrow screen (phones, tablets): the 3D stage sits behind the content instead of beside it. */
+  compact: boolean
   reason: string
 }
 
@@ -20,8 +22,8 @@ function hasWebGL(): boolean {
 
 /**
  * Decides whether this device gets the live 3D stage or the lightweight version.
- * Live 3D needs: a desktop-sized screen, a fine pointer, WebGL, no reduced-motion
- * preference, no data saver, and not an obviously weak machine.
+ * Live 3D needs WebGL, no reduced-motion preference, no data saver, and not an
+ * obviously weak machine. Phones and tablets get it too, in a lighter setup.
  */
 export function detectDevice(): DeviceProfile {
   const mq = (q: string) => window.matchMedia(q).matches
@@ -38,13 +40,12 @@ export function detectDevice(): DeviceProfile {
   if (forced === 'off') reason = 'forced off'
   else if (forced === 'on') reason = 'forced on'
   else if (reducedMotion) reason = 'reduced motion'
-  else if (!wide || !finePointer) reason = 'small or touch screen'
   else if (saveData) reason = 'data saver'
   else if (lowMemory || fewCores) reason = 'low-power device'
   else if (!hasWebGL()) reason = 'no WebGL'
 
   const mode: RenderMode = reason === 'ok' || reason === 'forced on' ? 'full' : 'lite'
-  return { mode, reducedMotion, finePointer, reason }
+  return { mode, reducedMotion, finePointer, compact: !wide, reason }
 }
 
 export function useDeviceProfile(): DeviceProfile {
