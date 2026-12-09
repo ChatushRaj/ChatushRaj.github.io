@@ -3,11 +3,12 @@ import { ArrowDownRight, Download, Mail, MapPin } from 'lucide-react'
 import { person, stats } from '../data/profile'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { setScene } from '../lib/sceneStore'
+import { force3D } from '../lib/useDeviceProfile'
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons'
 import HeatField from '../components/HeatField'
 import ConfusionMatrix from '../components/ConfusionMatrix'
 
-export default function Hero({ lite, characterOnTop }: { lite: boolean; characterOnTop: boolean }) {
+export default function Hero({ lite, why, characterOnTop }: { lite: boolean; why: string; characterOnTop: boolean }) {
   const ref = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -90,6 +91,15 @@ export default function Hero({ lite, characterOnTop }: { lite: boolean; characte
             <p className="label mb-4">Knee OA grading · test set</p>
             <ConfusionMatrix compact />
             <p className="mt-4 text-sm text-muted">Predicted vs. true grade on 2,000 X-rays.</p>
+            {!why.startsWith('3D error') && why !== 'no WebGL' && (
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+                <p className="text-xs text-faint">3D is off on this device ({why}).</p>
+                <button type="button" onClick={force3D} className="btn btn-ghost h-8 shrink-0 px-3 text-xs">
+                  Try 3D
+                </button>
+              </div>
+            )}
+            {(why.startsWith('3D error') || why === 'no WebGL') && <p className="mt-4 border-t border-line pt-4 text-xs text-faint">3D is unavailable here ({why}).</p>}
           </div>
         )}
       </div>

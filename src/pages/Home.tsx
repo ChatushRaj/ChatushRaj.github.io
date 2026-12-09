@@ -19,8 +19,9 @@ const Stage = lazy(() => import('../three/Stage'))
 export default function Home({ device }: { device: DeviceProfile }) {
   const { hash } = useLocation()
   // Falls back to the light version if the 3D stage fails on this device.
-  const [stageFailed, setStageFailed] = useState(false)
-  const lite = device.mode === 'lite' || stageFailed
+  const [stageFailed, setStageFailed] = useState<string | null>(null)
+  const lite = device.mode === 'lite' || !!stageFailed
+  const why = stageFailed ?? device.reason
 
   useEffect(() => {
     document.title = 'Chatush Raj Thotamsetty · AI & ML'
@@ -32,14 +33,14 @@ export default function Home({ device }: { device: DeviceProfile }) {
   return (
     <>
       {!lite && (
-        <StageBoundary onFail={() => setStageFailed(true)}>
+        <StageBoundary onFail={(msg) => setStageFailed(`3D error: ${msg}`)}>
           <Suspense fallback={null}>
-            <Stage reducedMotion={device.reducedMotion} compact={device.compact} onContextLost={() => setStageFailed(true)} />
+            <Stage reducedMotion={device.reducedMotion} compact={device.compact} onContextLost={() => setStageFailed('graphics memory ran out')} />
           </Suspense>
         </StageBoundary>
       )}
       <main id="main" className="relative z-10">
-        <Hero lite={lite} characterOnTop={!lite && device.compact} />
+        <Hero lite={lite} why={why} characterOnTop={!lite && device.compact} />
         <About />
         <Education />
         <Skills />
