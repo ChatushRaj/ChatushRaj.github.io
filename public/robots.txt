@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chatushraj.vercel.app/sitemap.xml
