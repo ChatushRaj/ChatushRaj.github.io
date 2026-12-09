@@ -1,0 +1,49 @@
+{
+  "version": 1796822526,
+  "clips": {
+    "about": {
+      "count": 95,
+      "desktop": {
+        "w": 1280,
+        "h": 720
+      },
+      "mobile": {
+        "w": 540,
+        "h": 962
+      }
+    },
+    "contact": {
+      "count": 95,
+      "desktop": {
+        "w": 1280,
+        "h": 720
+      },
+      "mobile": {
+        "w": 540,
+        "h": 962
+      }
+    },
+    "hero": {
+      "count": 95,
+      "desktop": {
+        "w": 1280,
+        "h": 720
+      },
+      "mobile": {
+        "w": 540,
+        "h": 962
+      }
+    },
+    "research": {
+      "count": 95,
+      "desktop": {
+        "w": 1280,
+        "h": 720
+      },
+      "mobile": {
+        "w": 540,
+        "h": 962
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — v2.1.0
+
+- Added the first four background clips (hero, about, research, contact), made with Veo 3.1 in Google Flow from Chatush's photos.
+
 ## 2026-12-09 — v2.0.0
 
 - Replaced the real-time 3D robot (three.js) with a scroll-driven video frame player, like a scrubbed cinematic clip: one clip per section, cross-fades, separate desktop and phone frame sets, coarse-first loading, a still per section for reduced motion.
