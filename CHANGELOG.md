@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 — v1.0.1
+
+- Knee OA accuracy updated to 80.40% (3-way TTA), matching the weights now released in the OA_Detection repo.
+- Asset paths are relative to the base URL, so the site also runs from a sub-path; added a preview build mode (`VITE_PREVIEW=1`).
+
 ## 2026-12-09 — v1.0.0 (branch `redesign`)
 
 - Removed the previous hand-written single-page site.

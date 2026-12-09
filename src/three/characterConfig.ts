@@ -9,7 +9,7 @@ import type { SceneId } from '../data/profile'
 export type Action = 'idle' | 'sit' | 'think' | 'present' | 'walk' | 'celebrate' | 'wave'
 
 export const character = {
-  url: '/models/placeholder-character.glb',
+  url: `${import.meta.env.BASE_URL}models/placeholder-character.${import.meta.env.VITE_PREVIEW ? 'json' : 'glb'}`,
   /** Model is rescaled so it is this tall in scene units (≈ metres). */
   height: 1.8,
   clips: {

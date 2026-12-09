@@ -6,6 +6,9 @@
  * for verification carry `pending: true` and are hidden from the live site.
  */
 
+/** Prefix for files in /public, so the site also works when served from a sub-path. */
+const BASE = import.meta.env.BASE_URL
+
 export type SceneId =
   | 'hero'
   | 'about'
@@ -54,7 +57,7 @@ export const person = {
   github: 'https://github.com/ChatushRaj',
   linkedin: 'https://www.linkedin.com/in/chatush-raj-166683294',
   /** Put the PDF at public/cv/Chatush_Raj_Thotamsetty_CV.pdf, then set to true. */
-  cv: { href: '/cv/Chatush_Raj_Thotamsetty_CV.pdf', available: false },
+  cv: { href: `${BASE}cv/Chatush_Raj_Thotamsetty_CV.pdf`, available: false },
   siteUrl: 'https://chatushraj.vercel.app',
 }
 
@@ -82,7 +85,7 @@ export const about = {
 }
 
 export const stats = [
-  { value: '80.15%', label: 'five-class knee OA grading accuracy' },
+  { value: '80.40%', label: 'five-class knee OA grading accuracy' },
   { value: '2', label: 'peer-reviewed conference papers' },
   { value: '9.31', label: 'B.Tech CGPA out of 10' },
   { value: '96', label: 'automated tests in CampusOS' },
@@ -136,10 +139,10 @@ export const projects: Project[] = [
       'Flask API with role-based access for admins, doctors and patients',
       'Next.js dashboard, Expo React Native app and PDF reports',
       'Gemini assistant that explains results in plain language',
-      'Published at IconDeepCom 2026 (79.35%); refined model reaches 80.15%',
+      'Published at IconDeepCom 2026 (79.35%); retrained model with released weights reaches 80.40% with TTA',
     ],
     metrics: [
-      { value: '80.15%', label: 'five-class test accuracy' },
+      { value: '80.40%', label: 'five-class test accuracy with test-time augmentation' },
       { value: '99.8%', label: 'severe cases graded correctly' },
       { value: '5', label: 'Kellgren–Lawrence grades' },
     ],
@@ -184,7 +187,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Express', 'Drizzle ORM', 'MySQL', 'Zod'],
     links: [{ label: 'Code', href: 'https://github.com/ChatushRaj/CampusOS' }],
-    video: { src: '/videos/campusos-demo.mp4', poster: '/videos/campusos-demo.jpg' },
+    video: { src: `${BASE}videos/campusos-demo.mp4`, poster: `${BASE}videos/campusos-demo.jpg` },
     featured: true,
   },
   {
@@ -216,7 +219,7 @@ export const projects: Project[] = [
     metrics: [{ value: '27', label: 'API routes' }],
     tech: ['React', 'Node.js', 'Express', 'MySQL'],
     links: [{ label: 'Code', href: 'https://github.com/ChatushRaj/Pet-Mate' }],
-    video: { src: '/videos/petmate-demo.mp4', poster: '/videos/petmate-demo.jpg' },
+    video: { src: `${BASE}videos/petmate-demo.mp4`, poster: `${BASE}videos/petmate-demo.jpg` },
   },
   {
     slug: 'stock-management-system',
@@ -230,7 +233,7 @@ export const projects: Project[] = [
     metrics: [],
     tech: ['Java', 'Swing', 'JDBC', 'MySQL'],
     links: [{ label: 'Code', href: 'https://github.com/ChatushRaj/Stock-Management-System' }],
-    video: { src: '/videos/stock-demo.mp4', poster: '/videos/stock-demo.jpg' },
+    video: { src: `${BASE}videos/stock-demo.mp4`, poster: `${BASE}videos/stock-demo.jpg` },
   },
   {
     slug: 'visionaid-ai',
