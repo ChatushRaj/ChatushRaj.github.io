@@ -8,7 +8,7 @@ export default function Certifications() {
     <Section id="certifications" index="07" eyebrow={`Certifications · ${list.length}`} title="Courses and credentials.">
       <ul className="grid gap-3 sm:grid-cols-2">
         {list.map((c) => (
-          <li data-reveal key={c.title} className="group flex gap-4 rounded-xl border border-line bg-ink-2 p-4 transition-colors hover:border-line-strong">
+          <li data-reveal key={c.title} className="group flex gap-4 tile rounded-xl p-4 transition-colors hover:border-line-strong">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line text-amber">
               <Award size={18} />
             </span>

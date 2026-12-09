@@ -58,7 +58,7 @@ export default function Stage({ reducedMotion, compact, onContextLost }: { reduc
   const hi = compact ? 1.25 : 1.5
   const [dpr, setDpr] = useState(hi)
   // On phones the stage is a backdrop: full strength in the hero, dimmed behind text elsewhere.
-  const opacity = compact && id !== 'hero' ? 0.2 : 1
+  const opacity = compact && id !== 'hero' ? 0.6 : 1
 
   return (
     <div

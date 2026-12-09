@@ -105,9 +105,9 @@ export default function Hero({ lite, why, characterOnTop }: { lite: boolean; why
       </div>
 
       <div className="container-x relative mt-16 lg:mt-24">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4 lg:mr-[42%] xl:mr-[38%]">
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:mr-[42%] xl:mr-[38%]">
           {stats.map((s) => (
-            <div data-hero key={s.label} className="bg-ink px-5 py-5">
+            <div data-hero key={s.label} className="tile rounded-2xl px-5 py-5">
               <dt className="sr-only">{s.label}</dt>
               <dd className="font-display text-4xl tracking-tight">{s.value}</dd>
               <dd className="mt-1 text-xs leading-snug text-muted">{s.label}</dd>

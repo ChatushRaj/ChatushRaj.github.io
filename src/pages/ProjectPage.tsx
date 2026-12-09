@@ -37,9 +37,9 @@ export default function ProjectPage() {
         </div>
 
         {p.metrics.length > 0 && (
-          <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          <dl className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {p.metrics.map((m) => (
-              <div key={m.label} className="bg-ink p-6">
+              <div key={m.label} className="tile rounded-2xl p-6">
                 <dd className="font-display text-4xl text-amber">{m.value}</dd>
                 <dt className="mt-1 text-sm text-muted">{m.label}</dt>
               </div>

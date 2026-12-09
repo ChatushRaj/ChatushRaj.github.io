@@ -30,7 +30,7 @@ export default function ProjectCard({ p, index, large = false }: { p: Project; i
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       data-reveal
-      className="group relative block overflow-hidden rounded-2xl border border-line bg-ink-2 p-6 transition-[transform,border-color] duration-500 ease-out [transform:perspective(900px)_rotateX(var(--rx,0))_rotateY(var(--ry,0))] hover:border-line-strong md:p-7"
+      className="group relative block overflow-hidden tile rounded-2xl p-6 transition-[transform,border-color] duration-500 ease-out [transform:perspective(900px)_rotateX(var(--rx,0))_rotateY(var(--ry,0))] hover:border-line-strong md:p-7"
     >
       <span
         aria-hidden="true"

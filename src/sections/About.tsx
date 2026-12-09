@@ -18,9 +18,9 @@ export default function About() {
           </li>
         ))}
       </ul>
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+      <dl className="mt-12 grid gap-3 sm:grid-cols-2">
         {about.facts.map((f) => (
-          <div data-reveal key={f.label} className="bg-ink p-5">
+          <div data-reveal key={f.label} className="tile rounded-2xl p-5">
             <dt className="label">{f.label}</dt>
             <dd className="mt-2 text-paper/90">{f.value}</dd>
           </div>
