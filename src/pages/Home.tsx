@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import StageBoundary from '../components/StageBoundary'
 import { useLocation } from 'react-router-dom'
 import type { DeviceProfile } from '../lib/useDeviceProfile'
 import { ScrollTrigger } from '../lib/gsap'
@@ -17,7 +18,9 @@ const Stage = lazy(() => import('../three/Stage'))
 
 export default function Home({ device }: { device: DeviceProfile }) {
   const { hash } = useLocation()
-  const lite = device.mode === 'lite'
+  // Falls back to the light version if the 3D stage fails on this device.
+  const [stageFailed, setStageFailed] = useState(false)
+  const lite = device.mode === 'lite' || stageFailed
 
   useEffect(() => {
     document.title = 'Chatush Raj Thotamsetty · AI & ML'
@@ -29,9 +32,11 @@ export default function Home({ device }: { device: DeviceProfile }) {
   return (
     <>
       {!lite && (
-        <Suspense fallback={null}>
-          <Stage reducedMotion={device.reducedMotion} compact={device.compact} />
-        </Suspense>
+        <StageBoundary onFail={() => setStageFailed(true)}>
+          <Suspense fallback={null}>
+            <Stage reducedMotion={device.reducedMotion} compact={device.compact} onContextLost={() => setStageFailed(true)} />
+          </Suspense>
+        </StageBoundary>
       )}
       <main id="main" className="relative z-10">
         <Hero lite={lite} characterOnTop={!lite && device.compact} />

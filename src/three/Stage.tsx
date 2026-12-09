@@ -52,7 +52,7 @@ function VisibilityPause() {
   return null
 }
 
-export default function Stage({ reducedMotion, compact }: { reducedMotion: boolean; compact: boolean }) {
+export default function Stage({ reducedMotion, compact, onContextLost }: { reducedMotion: boolean; compact: boolean; onContextLost?: () => void }) {
   const id = useScene()
   const setup = scenes[id]
   const hi = compact ? 1.25 : 1.5
@@ -74,6 +74,11 @@ export default function Stage({ reducedMotion, compact }: { reducedMotion: boole
         camera={{ fov: 32, position: setup.camera, near: 0.1, far: 50 }}
         gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
         onCreated={({ gl }) => {
+          // Phones can drop the WebGL context under memory pressure: fall back instead of showing a frozen canvas.
+          gl.domElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault()
+            onContextLost?.()
+          })
           gl.toneMapping = THREE.ACESFilmicToneMapping
           gl.outputColorSpace = THREE.SRGBColorSpace
         }}
